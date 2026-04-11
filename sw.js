@@ -94,11 +94,15 @@ if (workbox) {
     },
     {
         "url": "index.html",
-        "revision": "e2834613ccf1607442834467b38acbee"
+        "revision": "5f8d3e31342e0dedc1dbc9a7bd2fc0fc"
     },
     {
         "url": "index2.html",
-        "revision": "9356dd88ed192168eecf3f9b9a526c9d"
+        "revision": "0d2523d47a32b377d3d723d2b2aace76"
+    },
+    {
+        "url": "localhost_poorPeople__index.html.png",
+        "revision": "570c8cf4ed428e87c04b2aabd084f051"
     },
     {
         "url": "logo.png",
@@ -114,7 +118,7 @@ if (workbox) {
     },
     {
         "url": "sw.js",
-        "revision": "da6be6a55005cc1cd4ce66be20084b4b"
+        "revision": "a37ba98bda90606bd0b16e38906e3636"
     }
 ]);
 
