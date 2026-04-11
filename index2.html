@@ -163,7 +163,10 @@
                 </div>
                 <p class="text-lg font-bold text-green-800">Rendering High-Res Export...</p>
             </div>
-            <div id="artboard" class="m-auto flex-shrink-0" onclick="deselectElement(event)">
+            <div id="artboardWrapper" class="m-auto" onclick="deselectElement(event)">
+                <div id="artboard" class="relative" style="transform-origin: top left;"
+                    onclick="deselectElement(event)">
+                </div>
             </div>
         </main>
         <aside
@@ -368,7 +371,7 @@
             { id: 'para3', type: 'text', text: 'During this time, he demonstrated exceptional dedication, commitment, and a strong sense of responsibility towards our various social welfare initiatives. His contributions were invaluable to our mission.', left: 100, top: 500, width: 923, fontSize: 20, textAlign: 'center', color: '#333333', z: 5 },
             { id: 'seal', type: 'image', left: 80, top: 580, width: 150, z: 5, src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='90' fill='%23d4af37'/%3E%3Ccircle cx='100' cy='100' r='80' fill='none' stroke='%238b6b22' stroke-width='2' stroke-dasharray='4 4'/%3E%3Ctext x='100' y='105' text-anchor='middle' font-family='Arial' font-size='14' font-weight='bold' fill='%238b6b22'%3ECOMPANY NAME%3C/text%3E%3C/svg%3E" },
             { id: 'txtDate', type: 'text', text: "Dated: <b>05 January 2024</b>", left: 250, top: 650, width: 250, fontSize: 20, textAlign: 'left', color: '#000000', z: 5 },
-            { id: 'signature', type: 'text', text: "Ahmad Ullah", left: 780, top: 570, width: 240, fontSize: 56, fontWeight: 400, textAlign: 'center', color: '#000', z: 6, opacity: 0.8, fontFamily: "'Great Vibes', cursive" },
+            { id: 'signature', type: 'text', text: "Ahmad Ullah", left: 783, top: 618, width: 240, fontSize: 30, fontWeight: 400, textAlign: 'center', color: '#000', z: 6, opacity: 0.8, fontFamily: "'Great Vibes', cursive" },
             { id: 'signLine', type: 'text', text: "___________________________", left: 780, top: 650, width: 240, fontSize: 18, textAlign: 'center', color: '#000', z: 5 },
             { id: 'signName', type: 'text', text: "<b>Chairman Ahmad Ullah</b>", left: 780, top: 670, width: 240, fontSize: 18, textAlign: 'center', color: '#000', z: 5 },
             { id: 'signOrg', type: 'text', text: "Poor People Welfare Organization", left: 780, top: 695, width: 240, fontSize: 16, textAlign: 'center', color: '#000', z: 5 },
@@ -470,7 +473,7 @@
             renderCanvas();
         }
         function deselectElement(e) {
-            if (e.target === artboard) {
+            if (e.target === artboard || e.target.id === 'artboardWrapper') {
                 activeElId = null;
                 renderCanvas();
             }
@@ -644,14 +647,20 @@
         function resizeArtboard() {
             const container = document.getElementById('workspaceContainer');
             const artboard = document.getElementById('artboard');
+            const wrapper = document.getElementById('artboardWrapper');
             if (!container || !artboard) return;
-            const padding = 40;
+            const padding = 64;
             const scaleX = (container.clientWidth - padding) / 1123;
             const scaleY = (container.clientHeight - padding) / 794;
-            const scale = Math.min(scaleX, scaleY, 1);
+            const scale = Math.min(scaleX, scaleY);
             artboard.style.transform = `scale(${scale})`;
+            if (wrapper) {
+                wrapper.style.width = `${1123 * scale}px`;
+                wrapper.style.height = `${794 * scale}px`;
+            }
         }
         window.addEventListener('resize', resizeArtboard);
+        new ResizeObserver(resizeArtboard).observe(document.getElementById('workspaceContainer'));
         window.addEventListener('DOMContentLoaded', () => {
             initApp();
             resizeArtboard();
