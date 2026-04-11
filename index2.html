@@ -1,15 +1,16 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Advanced Certificate Editor</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;500;700&family=Great+Vibes&display=swap"
-        rel="stylesheet">
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Roboto:wght@400;500;700&amp;family=Great+Vibes&amp;display=swap"
+        rel="stylesheet" />
     <style>
         /* Base styles */
         body {
@@ -109,6 +110,8 @@
             background: #94a3b8;
         }
     </style>
+    <link href="manifest.json" rel="manifest" />
+    <link href="favicon.ico" rel="icon" type="image/x-icon" />
 </head>
 
 <body class="flex flex-col h-screen text-gray-800 bg-gray-50">
@@ -116,9 +119,10 @@
         class="bg-white border-b border-gray-200 px-6 py-3 flex justify-between items-center shrink-0 z-20 shadow-sm">
         <div class="flex items-center gap-3">
             <div class="p-2 bg-green-100 text-green-700 rounded-lg">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                    <path
+                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
                     </path>
                 </svg>
             </div>
@@ -128,44 +132,49 @@
             </div>
         </div>
         <div class="flex gap-3">
-            <button onclick="addNewText()"
-                class="px-3 py-1.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded shadow-sm flex items-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            <button
+                class="px-3 py-1.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded shadow-sm flex items-center gap-2"
+                onclick="addNewText()">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                    <path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
                 </svg> Add Text
             </button>
-            <button onclick="document.getElementById('fileNewImage').click()"
-                class="px-3 py-1.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded shadow-sm flex items-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
+            <button
+                class="px-3 py-1.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded shadow-sm flex items-center gap-2"
+                onclick="document.getElementById('fileNewImage').click()">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                    <path
+                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
                     </path>
                 </svg> Add Image
             </button>
             <div class="w-px h-6 bg-gray-300 mx-1 my-auto"></div>
-            <button onclick="resetApp()"
-                class="px-3 py-1.5 text-sm font-medium text-red-600 bg-red-50 border border-red-200 hover:bg-red-100 rounded shadow-sm">
+            <button
+                class="px-3 py-1.5 text-sm font-medium text-red-600 bg-red-50 border border-red-200 hover:bg-red-100 rounded shadow-sm"
+                onclick="resetApp()">
                 Reset
             </button>
-            <button onclick="exportHighRes()"
-                class="px-4 py-1.5 text-sm font-bold text-white bg-green-600 hover:bg-green-700 rounded shadow flex items-center gap-2">
+            <button
+                class="px-4 py-1.5 text-sm font-bold text-white bg-green-600 hover:bg-green-700 rounded shadow flex items-center gap-2"
+                onclick="exportHighRes()">
                 Export Image
             </button>
         </div>
-        <input type="file" id="fileNewImage" accept="image/*" class="hidden" onchange="addNewImage(this)">
-        <input type="file" id="fileReplaceImage" accept="image/*" class="hidden" onchange="replaceActiveImage(this)">
+        <input accept="image/*" class="hidden" id="fileNewImage" onchange="addNewImage(this)" type="file" />
+        <input accept="image/*" class="hidden" id="fileReplaceImage" onchange="replaceActiveImage(this)" type="file" />
     </header>
     <div class="flex flex-1 overflow-hidden relative">
         <main class="workspace flex-1 overflow-auto relative flex p-8" id="workspaceContainer">
-            <div id="exportLoader"
-                class="hidden absolute inset-0 bg-white/80 z-50 flex-col items-center justify-center backdrop-blur-sm fixed">
+            <div class="hidden absolute inset-0 bg-white/80 z-50 flex-col items-center justify-center backdrop-blur-sm fixed"
+                id="exportLoader">
                 <div class="w-12 h-12 border-4 border-green-200 border-t-green-600 rounded-full animate-spin mb-4">
                 </div>
                 <p class="text-lg font-bold text-green-800">Rendering High-Res Export...</p>
             </div>
-            <div id="artboardWrapper" class="m-auto" onclick="deselectElement(event)">
-                <div id="artboard" class="relative" style="transform-origin: top left;"
-                    onclick="deselectElement(event)">
+            <div class="m-auto" id="artboardWrapper" onclick="deselectElement(event)">
+                <div class="relative" id="artboard" onclick="deselectElement(event)"
+                    style="transform-origin: top left;">
                 </div>
             </div>
         </main>
@@ -177,28 +186,28 @@
                     <h2 class="text-sm font-bold text-gray-800 uppercase tracking-wider">Properties Panel</h2>
                     <p class="text-xs text-gray-500 mt-1" id="selectionStatus">No element selected</p>
                 </div>
-                <button onclick="activeElId = null; renderCanvas();" class="text-gray-400 hover:text-gray-700 p-1">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                <button class="text-gray-400 hover:text-gray-700 p-1" onclick="activeElId = null; renderCanvas();">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
                         </path>
                     </svg>
                 </button>
             </div>
-            <div id="editorControls" class="p-5 space-y-5 overflow-y-auto flex-1">
+            <div class="p-5 space-y-5 overflow-y-auto flex-1" id="editorControls">
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-2">Position (X / Y)</label>
                     <div class="flex gap-2">
                         <div class="flex-1 flex border border-gray-300 rounded overflow-hidden">
                             <span
                                 class="bg-gray-100 px-2 py-1 text-xs text-gray-500 border-r border-gray-300 flex items-center">X</span>
-                            <input type="number" id="inpX" class="w-full px-2 py-1 text-sm outline-none"
-                                onchange="updateActiveStyle('left', this.value + 'px')">
+                            <input class="w-full px-2 py-1 text-sm outline-none" id="inpX"
+                                onchange="updateActiveStyle('left', this.value + 'px')" type="number" />
                         </div>
                         <div class="flex-1 flex border border-gray-300 rounded overflow-hidden">
                             <span
                                 class="bg-gray-100 px-2 py-1 text-xs text-gray-500 border-r border-gray-300 flex items-center">Y</span>
-                            <input type="number" id="inpY" class="w-full px-2 py-1 text-sm outline-none"
-                                onchange="updateActiveStyle('top', this.value + 'px')">
+                            <input class="w-full px-2 py-1 text-sm outline-none" id="inpY"
+                                onchange="updateActiveStyle('top', this.value + 'px')" type="number" />
                         </div>
                     </div>
                 </div>
@@ -207,106 +216,115 @@
                     <div class="flex border border-gray-300 rounded overflow-hidden">
                         <span
                             class="bg-gray-100 px-2 py-1 text-xs text-gray-500 border-r border-gray-300 flex items-center">Width</span>
-                        <input type="number" id="inpW" class="w-full px-2 py-1 text-sm outline-none"
-                            onchange="updateActiveStyle('width', this.value + 'px')">
+                        <input class="w-full px-2 py-1 text-sm outline-none" id="inpW"
+                            onchange="updateActiveStyle('width', this.value + 'px')" type="number" />
                         <span
                             class="bg-gray-50 px-2 py-1 text-xs text-gray-400 border-l border-gray-300 flex items-center">px</span>
                     </div>
                 </div>
-                <div id="textControls" class="space-y-4 border-t border-gray-200 pt-4">
+                <div class="space-y-4 border-t border-gray-200 pt-4" id="textControls">
                     <div>
                         <label class="block text-xs font-bold text-gray-700 mb-1">Content</label>
-                        <textarea id="inpTextContent" rows="3"
+                        <textarea
                             class="w-full border border-gray-300 rounded px-2 py-1 text-sm outline-none resize-none"
-                            oninput="updateActiveTextContent(this.value)"></textarea>
+                            id="inpTextContent" oninput="updateActiveTextContent(this.value)" rows="3"></textarea>
                     </div>
                     <label class="block text-xs font-bold text-gray-700 mb-1 mt-4">Typography</label>
                     <div class="flex gap-2">
                         <div class="flex-1">
                             <label class="text-[10px] text-gray-500 uppercase">Size</label>
-                            <input type="number" id="inpFontSize"
-                                class="w-full border border-gray-300 rounded px-2 py-1 text-sm outline-none"
-                                onchange="updateActiveStyle('fontSize', this.value + 'px')">
+                            <input class="w-full border border-gray-300 rounded px-2 py-1 text-sm outline-none"
+                                id="inpFontSize" onchange="updateActiveStyle('fontSize', this.value + 'px')"
+                                type="number" />
                         </div>
                         <div class="flex-1">
                             <label class="text-[10px] text-gray-500 uppercase">Spacing</label>
-                            <input type="number" step="0.5" id="inpLetterSpacing"
-                                class="w-full border border-gray-300 rounded px-2 py-1 text-sm outline-none"
-                                onchange="updateActiveStyle('letterSpacing', this.value + 'px')">
+                            <input class="w-full border border-gray-300 rounded px-2 py-1 text-sm outline-none"
+                                id="inpLetterSpacing" onchange="updateActiveStyle('letterSpacing', this.value + 'px')"
+                                step="0.5" type="number" />
                         </div>
                     </div>
                     <div>
                         <label class="text-[10px] text-gray-500 uppercase">Color</label>
                         <div class="flex items-center gap-2 mt-1">
-                            <input type="color" id="inpColor"
-                                class="w-8 h-8 rounded border border-gray-300 cursor-pointer"
-                                onchange="updateActiveStyle('color', this.value)">
-                            <input type="text" id="inpColorHex"
+                            <input class="w-8 h-8 rounded border border-gray-300 cursor-pointer" id="inpColor"
+                                onchange="updateActiveStyle('color', this.value)" type="color" />
+                            <input
                                 class="flex-1 border border-gray-300 rounded px-2 py-1 text-sm outline-none uppercase font-mono"
-                                onchange="document.getElementById('inpColor').value = this.value; updateActiveStyle('color', this.value)">
+                                id="inpColorHex"
+                                onchange="document.getElementById('inpColor').value = this.value; updateActiveStyle('color', this.value)"
+                                type="text" />
                         </div>
                     </div>
                     <div>
                         <label class="text-[10px] text-gray-500 uppercase mb-1 block">Alignment</label>
                         <div class="flex bg-gray-100 p-1 rounded gap-1">
-                            <button onclick="updateActiveStyle('textAlign', 'left')"
-                                class="flex-1 py-1 bg-white shadow-sm rounded text-gray-600 hover:bg-gray-50 flex justify-center"><svg
-                                    class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M4 6h16M4 12h10M4 18h16"></path>
+                            <button
+                                class="flex-1 py-1 bg-white shadow-sm rounded text-gray-600 hover:bg-gray-50 flex justify-center"
+                                onclick="updateActiveStyle('textAlign', 'left')"><svg class="w-4 h-4" fill="none"
+                                    stroke="currentColor" viewbox="0 0 24 24">
+                                    <path d="M4 6h16M4 12h10M4 18h16" stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2"></path>
                                 </svg></button>
-                            <button onclick="updateActiveStyle('textAlign', 'center')"
-                                class="flex-1 py-1 rounded text-gray-600 hover:bg-white hover:shadow-sm flex justify-center"><svg
-                                    class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M4 6h16M7 12h10M4 18h16"></path>
+                            <button
+                                class="flex-1 py-1 rounded text-gray-600 hover:bg-white hover:shadow-sm flex justify-center"
+                                onclick="updateActiveStyle('textAlign', 'center')"><svg class="w-4 h-4" fill="none"
+                                    stroke="currentColor" viewbox="0 0 24 24">
+                                    <path d="M4 6h16M7 12h10M4 18h16" stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2"></path>
                                 </svg></button>
-                            <button onclick="updateActiveStyle('textAlign', 'right')"
-                                class="flex-1 py-1 rounded text-gray-600 hover:bg-white hover:shadow-sm flex justify-center"><svg
-                                    class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M4 6h16M10 12h10M4 18h16"></path>
+                            <button
+                                class="flex-1 py-1 rounded text-gray-600 hover:bg-white hover:shadow-sm flex justify-center"
+                                onclick="updateActiveStyle('textAlign', 'right')"><svg class="w-4 h-4" fill="none"
+                                    stroke="currentColor" viewbox="0 0 24 24">
+                                    <path d="M4 6h16M10 12h10M4 18h16" stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2"></path>
                                 </svg></button>
                         </div>
                     </div>
                     <div>
                         <label class="text-[10px] text-gray-500 uppercase mb-1 block">Font Weight</label>
-                        <select id="inpFontWeight"
-                            class="w-full border border-gray-300 rounded px-2 py-1 text-sm outline-none"
-                            onchange="updateActiveStyle('fontWeight', this.value)">
+                        <select class="w-full border border-gray-300 rounded px-2 py-1 text-sm outline-none"
+                            id="inpFontWeight" onchange="updateActiveStyle('fontWeight', this.value)">
                             <option value="400">Normal</option>
                             <option value="600">Semi Bold</option>
                             <option value="700">Bold</option>
                         </select>
                     </div>
                 </div>
-                <div id="imageControls" class="space-y-4 border-t border-gray-200 pt-4 hidden">
+                <div class="space-y-4 border-t border-gray-200 pt-4 hidden" id="imageControls">
                     <label class="block text-xs font-bold text-gray-700 mb-1">Image Settings</label>
-                    <button onclick="document.getElementById('fileReplaceImage').click()"
-                        class="w-full py-2 bg-blue-50 text-blue-600 border border-blue-200 rounded text-sm font-medium hover:bg-blue-100 transition">
+                    <button
+                        class="w-full py-2 bg-blue-50 text-blue-600 border border-blue-200 rounded text-sm font-medium hover:bg-blue-100 transition"
+                        onclick="document.getElementById('fileReplaceImage').click()">
                         Replace Image
                     </button>
                     <div>
                         <label class="text-[10px] text-gray-500 uppercase">Opacity</label>
-                        <input type="range" min="0" max="1" step="0.05" id="inpOpacity" class="w-full mt-1"
-                            onchange="updateActiveStyle('opacity', this.value); updateActiveStyle('mixBlendMode', this.value < 1 ? 'normal' : '')">
+                        <input class="w-full mt-1" id="inpOpacity" max="1" min="0"
+                            onchange="updateActiveStyle('opacity', this.value); updateActiveStyle('mixBlendMode', this.value &lt; 1 ? 'normal' : '')"
+                            step="0.05" type="range" />
                     </div>
                 </div>
                 <div class="space-y-3 border-t border-gray-200 pt-4">
                     <label class="block text-xs font-bold text-gray-700 mb-1">Layer Ordering</label>
                     <div class="flex gap-2">
-                        <button onclick="changeZIndex(1)"
-                            class="flex-1 py-1.5 bg-gray-100 border border-gray-300 rounded text-xs font-medium hover:bg-gray-200 text-gray-700">Bring
+                        <button
+                            class="flex-1 py-1.5 bg-gray-100 border border-gray-300 rounded text-xs font-medium hover:bg-gray-200 text-gray-700"
+                            onclick="changeZIndex(1)">Bring
                             Forward</button>
-                        <button onclick="changeZIndex(-1)"
-                            class="flex-1 py-1.5 bg-gray-100 border border-gray-300 rounded text-xs font-medium hover:bg-gray-200 text-gray-700">Send
+                        <button
+                            class="flex-1 py-1.5 bg-gray-100 border border-gray-300 rounded text-xs font-medium hover:bg-gray-200 text-gray-700"
+                            onclick="changeZIndex(-1)">Send
                             Back</button>
                     </div>
-                    <button onclick="deleteActiveElement()"
-                        class="w-full py-2 mt-4 bg-red-50 text-red-600 border border-red-200 rounded text-sm font-medium hover:bg-red-100 transition flex items-center justify-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                    <button
+                        class="w-full py-2 mt-4 bg-red-50 text-red-600 border border-red-200 rounded text-sm font-medium hover:bg-red-100 transition flex items-center justify-center gap-2"
+                        onclick="deleteActiveElement()">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path
+                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
                             </path>
                         </svg>
                         Delete Element
@@ -611,12 +629,24 @@
             renderCanvas();
             const board = document.getElementById('artboard');
             const loader = document.getElementById('exportLoader');
+            const originalCssText = board.style.cssText;
+            board.style.transform = 'none';
+            board.style.position = 'fixed';
+            board.style.top = '0';
+            board.style.left = '0';
+            board.style.margin = '0';
             document.body.classList.add('exporting');
             loader.classList.remove('hidden');
             try {
-                await new Promise(r => setTimeout(r, 100));
+                await new Promise(r => setTimeout(r, 150));
                 const canvas = await html2canvas(board, {
-                    scale: 3,
+                    scale: 4,
+                    width: 1123,
+                    height: 794,
+                    x: 0,
+                    y: 0,
+                    scrollX: 0,
+                    scrollY: 0,
                     useCORS: true,
                     allowTaint: true,
                     backgroundColor: '#Fdfaf0'
@@ -632,6 +662,8 @@
                 console.error("Export Error:", err);
                 alert("Failed to export. Check console.");
             } finally {
+                board.style.cssText = originalCssText;
+                if (typeof resizeArtboard === 'function') resizeArtboard();
                 document.body.classList.remove('exporting');
                 loader.classList.add('hidden');
             }
@@ -665,6 +697,24 @@
             initApp();
             resizeArtboard();
         });
+    </script>
+    <script type="module">
+        import { Workbox } from 'https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox-window.prod.mjs';
+
+        const swUrl = './sw.js';
+        const wb = new Workbox(swUrl);
+
+        wb.addEventListener('waiting', () => {
+            console.log('A new service worker is waiting to activate.');
+            wb.messageSW({ type: 'SKIP_WAITING' });
+        });
+
+        wb.addEventListener('controlling', () => {
+            console.log('The new service worker is now in control. Reloading page for updates...');
+            window.location.reload();
+        });
+
+        wb.register();
     </script>
 </body>
 
