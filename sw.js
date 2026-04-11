@@ -94,11 +94,11 @@ if (workbox) {
     },
     {
         "url": "index.html",
-        "revision": "9764ab3c00a1c755a7554c5593fd28e1"
+        "revision": "e2834613ccf1607442834467b38acbee"
     },
     {
         "url": "index2.html",
-        "revision": "f658a6934e5a8538448c2d9aab0a6405"
+        "revision": "9356dd88ed192168eecf3f9b9a526c9d"
     },
     {
         "url": "logo.png",
@@ -110,11 +110,11 @@ if (workbox) {
     },
     {
         "url": "offline.html",
-        "revision": "93dd8135f88165fc1bbc0acf525cd1d3"
+        "revision": "8987c4b748db7cbdf5e4c6165507121b"
     },
     {
         "url": "sw.js",
-        "revision": "2a9faf2c334aac854f7aa7cbc9fe95f2"
+        "revision": "da6be6a55005cc1cd4ce66be20084b4b"
     }
 ]);
 

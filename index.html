@@ -27,8 +27,8 @@
         body {
             min-height: 100dvh;
             font-family: 'EB Garamond', Georgia, serif;
-            background: #1a1a0e;
-            color: #1a1a1a;
+            background: #f4f6f8;
+            color: #2c3e50;
             -webkit-font-smoothing: antialiased;
             display: flex;
             flex-direction: column;
@@ -45,15 +45,16 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 8px;
-            background: rgba(0, 0, 0, .5);
-            border: 1px solid rgba(212, 175, 55, .35);
+            background: #ffffff;
+            border: 1px solid #e1e4e8;
             border-radius: 10px;
             padding: 10px 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
         }
 
         .app-bar-title {
             font-family: 'Cinzel', serif;
-            color: #d4af37;
+            color: #b8860b;
             font-size: clamp(.85rem, 2vw, 1.1rem);
             font-weight: 700;
             letter-spacing: .04em;
@@ -82,43 +83,44 @@
         }
 
         .btn-gold {
-            background: linear-gradient(135deg, #e0c050, #b8860b);
-            color: #fff;
-            box-shadow: 0 2px 8px rgba(184, 134, 11, .4);
+            background: #d4af37;
+            color: #121417;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
         }
 
         .btn-gold:hover {
-            background: linear-gradient(135deg, #f0d060, #d4af37);
+            background: #f0d060;
             transform: translateY(-1px);
         }
 
         .btn-green {
-            background: linear-gradient(135deg, #2d7a2d, #1a4d1a);
+            background: #2ea043;
             color: #fff;
         }
 
         .btn-green:hover {
-            background: linear-gradient(135deg, #3a9a3a, #2d7a2d);
+            background: #3fb950;
             transform: translateY(-1px);
         }
 
         .btn-outline {
             background: transparent;
-            border: 1.5px solid #d4af37;
+            border: 1px solid #d4af37;
             color: #d4af37;
         }
 
         .btn-outline:hover {
-            background: rgba(212, 175, 55, .15);
+            background: rgba(212, 175, 55, 0.1);
         }
 
         .btn-danger {
-            background: linear-gradient(135deg, #c0392b, #7a1a11);
+            background: #da3633;
             color: #fff;
         }
 
         .btn-danger:hover {
-            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            background: #f85149;
+            transform: translateY(-1px);
         }
 
         .btn-sm {
@@ -549,52 +551,60 @@
         }
 
         .panel {
-            background: rgba(0, 0, 0, .45);
-            border: 1px solid rgba(212, 175, 55, .25);
+            background: #ffffff;
+            border: 1px solid #e1e4e8;
             border-radius: 10px;
             padding: 16px;
-            color: #e8dcc0;
+            color: #2c3e50;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
         }
 
         .panel h3 {
             font-family: 'Cinzel', serif;
-            color: #d4af37;
-            font-size: .88rem;
-            margin-bottom: 12px;
+            color: #b8860b;
+            font-size: 1.05rem;
+            margin-bottom: 14px;
             letter-spacing: .05em;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 3px;
-            margin-bottom: 10px;
+            gap: 6px;
+            margin-bottom: 14px;
         }
 
         .form-group label {
-            font-size: .75rem;
-            color: #b09a6a;
+            font-size: .85rem;
+            color: #495057;
             font-family: sans-serif;
+            font-weight: 600;
         }
 
         .form-group input,
         .form-group textarea {
-            background: rgba(255, 255, 255, .07);
-            border: 1px solid rgba(212, 175, 55, .22);
+            background: #f8f9fa;
+            border: 1px solid #ced4da;
             border-radius: 6px;
-            padding: 8px 11px;
-            color: #f0e8cc;
-            font-size: .88rem;
+            padding: 10px 12px;
+            color: #212529;
+            font-size: .95rem;
             font-family: 'EB Garamond', Georgia, serif;
             min-height: 44px;
-            transition: border-color .2s;
+            transition: all .2s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #adb5bd;
         }
 
         .form-group input:focus,
         .form-group textarea:focus {
             outline: none;
-            border-color: #d4af37;
-            background: rgba(255, 255, 255, .11);
+            border-color: #b8860b;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.15);
         }
 
         .form-group textarea {
@@ -614,16 +624,21 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 255, 255, .05);
-            border: 1px solid rgba(212, 175, 55, .18);
+            background: #f8f9fa;
+            border: 1px solid #e1e4e8;
             border-radius: 7px;
-            padding: 8px 11px;
+            padding: 10px 12px;
+            transition: border-color .2s;
+        }
+
+        .saved-item:hover {
+            border-color: #b8860b;
         }
 
         .saved-item-name {
             flex: 1;
-            font-size: .85rem;
-            color: #e8dcc0;
+            font-size: .9rem;
+            color: #212529;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
