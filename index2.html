@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Certificate Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;500;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Canvas Workspace */
+        .workspace {
+            background-color: #e2e8f0;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 0);
+            background-size: 20px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Certificate Artboard */
+        #artboard {
+            width: 1123px;
+            /* A4 Landscape 96dpi */
+            height: 794px;
+            background-color: #Fdfaf0;
+            position: relative;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            transform-origin: center center;
+            flex-shrink: 0;
+        }
+
+        /* Canvas Elements */
+        .canvas-element {
+            position: absolute;
+            cursor: pointer;
+            user-select: none;
+            box-sizing: border-box;
+            line-height: 1.4;
+            font-family: 'Times New Roman', Times, serif;
+            /* Primary font for certificate */
+        }
+
+        .canvas-element img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        /* Active State / Bounding Box */
+        .canvas-element.active {
+            outline: 2px dashed #3b82f6;
+            outline-offset: 4px;
+            z-index: 100 !important;
+        }
+
+        .canvas-element.active::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            cursor: move;
+            z-index: -1;
+        }
+
+        /* Editable Text inside Element */
+        .canvas-element [contenteditable="true"] {
+            cursor: text;
+            user-select: text;
+            outline: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Hide outlines during export */
+        .exporting .canvas-element {
+            outline: none !important;
+        }
+
+        /* Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+
+<body class="flex flex-col h-screen text-gray-800 bg-gray-50">
+    <header
+        class="bg-white border-b border-gray-200 px-6 py-3 flex justify-between items-center shrink-0 z-20 shadow-sm">
+        <div class="flex items-center gap-3">
+            <div class="p-2 bg-green-100 text-green-700 rounded-lg">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z">
+                    </path>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold text-gray-800 leading-tight">Advanced Cert Editor</h1>
+                <p class="text-xs text-gray-500">Double-click text to edit. Drag to move.</p>
+            </div>
+        </div>
+        <div class="flex gap-3">
+            <button onclick="addNewText()"
+                class="px-3 py-1.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded shadow-sm flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                </svg> Add Text
+            </button>
+            <button onclick="document.getElementById('fileNewImage').click()"
+                class="px-3 py-1.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded shadow-sm flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
+                    </path>
+                </svg> Add Image
+            </button>
+            <div class="w-px h-6 bg-gray-300 mx-1 my-auto"></div>
+            <button onclick="resetApp()"
+                class="px-3 py-1.5 text-sm font-medium text-red-600 bg-red-50 border border-red-200 hover:bg-red-100 rounded shadow-sm">
+                Reset
+            </button>
+            <button onclick="exportHighRes()"
+                class="px-4 py-1.5 text-sm font-bold text-white bg-green-600 hover:bg-green-700 rounded shadow flex items-center gap-2">
+                Export Image
+            </button>
+        </div>
+        <input type="file" id="fileNewImage" accept="image/*" class="hidden" onchange="addNewImage(this)">
+        <input type="file" id="fileReplaceImage" accept="image/*" class="hidden" onchange="replaceActiveImage(this)">
+    </header>
+    <div class="flex flex-1 overflow-hidden relative">
+        <main class="workspace flex-1 overflow-auto relative flex p-8" id="workspaceContainer">
+            <div id="exportLoader"
+                class="hidden absolute inset-0 bg-white/80 z-50 flex-col items-center justify-center backdrop-blur-sm fixed">
+                <div class="w-12 h-12 border-4 border-green-200 border-t-green-600 rounded-full animate-spin mb-4">
+                </div>
+                <p class="text-lg font-bold text-green-800">Rendering High-Res Export...</p>
+            </div>
+            <div id="artboard" class="m-auto flex-shrink-0" onclick="deselectElement(event)">
+            </div>
+        </main>
+        <aside
+            class="absolute right-0 top-0 bottom-0 w-80 bg-white border-l border-gray-200 flex flex-col shadow-2xl z-30 transition-transform duration-300 transform translate-x-full"
+            id="propertiesPanel">
+            <div class="p-4 border-b border-gray-200 bg-gray-50 flex justify-between items-center">
+                <div>
+                    <h2 class="text-sm font-bold text-gray-800 uppercase tracking-wider">Properties Panel</h2>
+                    <p class="text-xs text-gray-500 mt-1" id="selectionStatus">No element selected</p>
+                </div>
+                <button onclick="activeElId = null; renderCanvas();" class="text-gray-400 hover:text-gray-700 p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+            <div id="editorControls" class="p-5 space-y-5 overflow-y-auto flex-1">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-2">Position (X / Y)</label>
+                    <div class="flex gap-2">
+                        <div class="flex-1 flex border border-gray-300 rounded overflow-hidden">
+                            <span
+                                class="bg-gray-100 px-2 py-1 text-xs text-gray-500 border-r border-gray-300 flex items-center">X</span>
+                            <input type="number" id="inpX" class="w-full px-2 py-1 text-sm outline-none"
+                                onchange="updateActiveStyle('left', this.value + 'px')">
+                        </div>
+                        <div class="flex-1 flex border border-gray-300 rounded overflow-hidden">
+                            <span
+                                class="bg-gray-100 px-2 py-1 text-xs text-gray-500 border-r border-gray-300 flex items-center">Y</span>
+                            <input type="number" id="inpY" class="w-full px-2 py-1 text-sm outline-none"
+                                onchange="updateActiveStyle('top', this.value + 'px')">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-2">Dimensions</label>
+                    <div class="flex border border-gray-300 rounded overflow-hidden">
+                        <span
+                            class="bg-gray-100 px-2 py-1 text-xs text-gray-500 border-r border-gray-300 flex items-center">Width</span>
+                        <input type="number" id="inpW" class="w-full px-2 py-1 text-sm outline-none"
+                            onchange="updateActiveStyle('width', this.value + 'px')">
+                        <span
+                            class="bg-gray-50 px-2 py-1 text-xs text-gray-400 border-l border-gray-300 flex items-center">px</span>
+                    </div>
+                </div>
+                <div id="textControls" class="space-y-4 border-t border-gray-200 pt-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Content</label>
+                        <textarea id="inpTextContent" rows="3"
+                            class="w-full border border-gray-300 rounded px-2 py-1 text-sm outline-none resize-none"
+                            oninput="updateActiveTextContent(this.value)"></textarea>
+                    </div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1 mt-4">Typography</label>
+                    <div class="flex gap-2">
+                        <div class="flex-1">
+                            <label class="text-[10px] text-gray-500 uppercase">Size</label>
+                            <input type="number" id="inpFontSize"
+                                class="w-full border border-gray-300 rounded px-2 py-1 text-sm outline-none"
+                                onchange="updateActiveStyle('fontSize', this.value + 'px')">
+                        </div>
+                        <div class="flex-1">
+                            <label class="text-[10px] text-gray-500 uppercase">Spacing</label>
+                            <input type="number" step="0.5" id="inpLetterSpacing"
+                                class="w-full border border-gray-300 rounded px-2 py-1 text-sm outline-none"
+                                onchange="updateActiveStyle('letterSpacing', this.value + 'px')">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[10px] text-gray-500 uppercase">Color</label>
+                        <div class="flex items-center gap-2 mt-1">
+                            <input type="color" id="inpColor"
+                                class="w-8 h-8 rounded border border-gray-300 cursor-pointer"
+                                onchange="updateActiveStyle('color', this.value)">
+                            <input type="text" id="inpColorHex"
+                                class="flex-1 border border-gray-300 rounded px-2 py-1 text-sm outline-none uppercase font-mono"
+                                onchange="document.getElementById('inpColor').value = this.value; updateActiveStyle('color', this.value)">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[10px] text-gray-500 uppercase mb-1 block">Alignment</label>
+                        <div class="flex bg-gray-100 p-1 rounded gap-1">
+                            <button onclick="updateActiveStyle('textAlign', 'left')"
+                                class="flex-1 py-1 bg-white shadow-sm rounded text-gray-600 hover:bg-gray-50 flex justify-center"><svg
+                                    class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 6h16M4 12h10M4 18h16"></path>
+                                </svg></button>
+                            <button onclick="updateActiveStyle('textAlign', 'center')"
+                                class="flex-1 py-1 rounded text-gray-600 hover:bg-white hover:shadow-sm flex justify-center"><svg
+                                    class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 6h16M7 12h10M4 18h16"></path>
+                                </svg></button>
+                            <button onclick="updateActiveStyle('textAlign', 'right')"
+                                class="flex-1 py-1 rounded text-gray-600 hover:bg-white hover:shadow-sm flex justify-center"><svg
+                                    class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 6h16M10 12h10M4 18h16"></path>
+                                </svg></button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[10px] text-gray-500 uppercase mb-1 block">Font Weight</label>
+                        <select id="inpFontWeight"
+                            class="w-full border border-gray-300 rounded px-2 py-1 text-sm outline-none"
+                            onchange="updateActiveStyle('fontWeight', this.value)">
+                            <option value="400">Normal</option>
+                            <option value="600">Semi Bold</option>
+                            <option value="700">Bold</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="imageControls" class="space-y-4 border-t border-gray-200 pt-4 hidden">
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Image Settings</label>
+                    <button onclick="document.getElementById('fileReplaceImage').click()"
+                        class="w-full py-2 bg-blue-50 text-blue-600 border border-blue-200 rounded text-sm font-medium hover:bg-blue-100 transition">
+                        Replace Image
+                    </button>
+                    <div>
+                        <label class="text-[10px] text-gray-500 uppercase">Opacity</label>
+                        <input type="range" min="0" max="1" step="0.05" id="inpOpacity" class="w-full mt-1"
+                            onchange="updateActiveStyle('opacity', this.value); updateActiveStyle('mixBlendMode', this.value < 1 ? 'normal' : '')">
+                    </div>
+                </div>
+                <div class="space-y-3 border-t border-gray-200 pt-4">
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Layer Ordering</label>
+                    <div class="flex gap-2">
+                        <button onclick="changeZIndex(1)"
+                            class="flex-1 py-1.5 bg-gray-100 border border-gray-300 rounded text-xs font-medium hover:bg-gray-200 text-gray-700">Bring
+                            Forward</button>
+                        <button onclick="changeZIndex(-1)"
+                            class="flex-1 py-1.5 bg-gray-100 border border-gray-300 rounded text-xs font-medium hover:bg-gray-200 text-gray-700">Send
+                            Back</button>
+                    </div>
+                    <button onclick="deleteActiveElement()"
+                        class="w-full py-2 mt-4 bg-red-50 text-red-600 border border-red-200 rounded text-sm font-medium hover:bg-red-100 transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                            </path>
+                        </svg>
+                        Delete Element
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+    <script>
+        const DB_NAME = 'AdvancedCertAppDB';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'certElements';
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onerror = e => reject(e.target.errorCode);
+                request.onsuccess = e => resolve(e.target.result);
+                request.onupgradeneeded = e => {
+                    if (!e.target.result.objectStoreNames.contains(STORE_NAME)) {
+                        e.target.result.createObjectStore(STORE_NAME);
+                    }
+                };
+            });
+        }
+        async function saveState() {
+            try {
+                const db = await initDB();
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(STORE_NAME);
+                store.put(elements, 'canvasData');
+            } catch (err) { console.error("DB Save Error:", err); }
+        }
+        async function loadState() {
+            try {
+                const db = await initDB();
+                return new Promise(resolve => {
+                    const store = db.transaction([STORE_NAME], 'readonly').objectStore(STORE_NAME);
+                    const request = store.get('canvasData');
+                    request.onsuccess = () => resolve(request.result);
+                });
+            } catch (err) { return null; }
+        }
+        async function clearDB() {
+            try {
+                const db = await initDB();
+                db.transaction([STORE_NAME], 'readwrite').objectStore(STORE_NAME).clear();
+            } catch (err) { }
+        }
+        const defaultElements = [
+            { id: 'bgBorder', type: 'image', left: 0, top: 0, width: 1123, z: 0, src: "data:image/svg+xml,%3Csvg width='1123' height='794' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='1123' height='794' fill='%23Fdfaf0'/%3E%3Crect x='20' y='20' width='1083' height='754' fill='none' stroke='%231a4a2e' stroke-width='10'/%3E%3Crect x='34' y='34' width='1055' height='726' fill='none' stroke='%23b58d3d' stroke-width='4'/%3E%3Crect x='42' y='42' width='1039' height='710' fill='none' stroke='%231a4a2e' stroke-width='2'/%3E%3C/svg%3E" },
+            { id: 'watermark', type: 'image', left: 261, top: 97, width: 600, opacity: 0.05, z: 1, src: "logo.png" },
+            { id: 'logo', type: 'image', left: 70, top: 70, width: 130, z: 5, src: "logo.png" },
+            { id: 'logoText', type: 'text', text: 'POOR PEOPLE<br>ORGANIZATION', left: 70, top: 210, width: 130, fontSize: 12, fontWeight: 700, textAlign: 'center', color: '#333333', z: 5 },
+            { id: 'titleOrg', type: 'text', text: 'POOR PEOPLE WELFARE ORGANIZATION', left: 0, top: 80, width: 1123, fontSize: 38, fontWeight: 700, textAlign: 'center', color: '#a67c00', z: 5 },
+            { id: 'titleCert', type: 'text', text: 'EXPERIENCE CERTIFICATE', left: 0, top: 135, width: 1123, fontSize: 34, fontWeight: 700, textAlign: 'center', color: '#166534', z: 5 },
+            { id: 'txtIntro', type: 'text', text: 'This is to certify that', left: 0, top: 220, width: 1123, fontSize: 20, textAlign: 'center', color: '#333333', z: 5 },
+            { id: 'txtName', type: 'text', text: 'Yasin Ullah', left: 0, top: 260, width: 1123, fontSize: 44, fontWeight: 700, textAlign: 'center', color: '#000000', z: 5 },
+            { id: 'txtFather', type: 'text', text: "Father's Name: <span style='font-weight:bold'>S/O AMIR ZADA</span>", left: 0, top: 330, width: 1123, fontSize: 18, textAlign: 'center', color: '#333333', z: 5 },
+            { id: 'txtDOB', type: 'text', text: "DOB: <span style='font-weight:bold'>30/04/2014</span>", left: 0, top: 360, width: 1123, fontSize: 18, textAlign: 'center', color: '#333333', z: 5 },
+            { id: 'para1', type: 'text', text: 'has successfully completed his tenure with the Poor People Welfare Organization.', left: 100, top: 420, width: 923, fontSize: 20, textAlign: 'center', color: '#333333', z: 5 },
+            { id: 'para2', type: 'text', text: 'His services were rendered from <b>01 January 2023 to 31 December 2023</b>, marking a period of one year.', left: 100, top: 460, width: 923, fontSize: 20, textAlign: 'center', color: '#333333', z: 5 },
+            { id: 'para3', type: 'text', text: 'During this time, he demonstrated exceptional dedication, commitment, and a strong sense of responsibility towards our various social welfare initiatives. His contributions were invaluable to our mission.', left: 100, top: 500, width: 923, fontSize: 20, textAlign: 'center', color: '#333333', z: 5 },
+            { id: 'seal', type: 'image', left: 80, top: 580, width: 150, z: 5, src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='90' fill='%23d4af37'/%3E%3Ccircle cx='100' cy='100' r='80' fill='none' stroke='%238b6b22' stroke-width='2' stroke-dasharray='4 4'/%3E%3Ctext x='100' y='105' text-anchor='middle' font-family='Arial' font-size='14' font-weight='bold' fill='%238b6b22'%3ECOMPANY NAME%3C/text%3E%3C/svg%3E" },
+            { id: 'txtDate', type: 'text', text: "Dated: <b>05 January 2024</b>", left: 250, top: 650, width: 250, fontSize: 20, textAlign: 'left', color: '#000000', z: 5 },
+            { id: 'signature', type: 'text', text: "Ahmad Ullah", left: 780, top: 570, width: 240, fontSize: 56, fontWeight: 400, textAlign: 'center', color: '#000', z: 6, opacity: 0.8, fontFamily: "'Great Vibes', cursive" },
+            { id: 'signLine', type: 'text', text: "___________________________", left: 780, top: 650, width: 240, fontSize: 18, textAlign: 'center', color: '#000', z: 5 },
+            { id: 'signName', type: 'text', text: "<b>Chairman Ahmad Ullah</b>", left: 780, top: 670, width: 240, fontSize: 18, textAlign: 'center', color: '#000', z: 5 },
+            { id: 'signOrg', type: 'text', text: "Poor People Welfare Organization", left: 780, top: 695, width: 240, fontSize: 16, textAlign: 'center', color: '#000', z: 5 },
+            { id: 'signCell', type: 'text', text: "Cell: 03329665718", left: 780, top: 715, width: 240, fontSize: 16, textAlign: 'center', color: '#000', z: 5 }
+        ];
+        let elements = [];
+        let activeElId = null;
+        const artboard = document.getElementById('artboard');
+        function renderCanvas() {
+            artboard.innerHTML = '';
+            elements.forEach(el => {
+                const node = document.createElement('div');
+                node.className = `canvas-element ${el.id === activeElId ? 'active' : ''}`;
+                node.id = `el_${el.id}`;
+                node.style.left = `${el.left}px`;
+                node.style.top = `${el.top}px`;
+                node.style.width = `${el.width}px`;
+                node.style.zIndex = el.z || 1;
+                if (el.opacity !== undefined) node.style.opacity = el.opacity;
+                if (el.type === 'text') {
+                    node.style.fontSize = `${el.fontSize}px`;
+                    node.style.color = el.color || '#000';
+                    node.style.textAlign = el.textAlign || 'left';
+                    node.style.fontWeight = el.fontWeight || 400;
+                    node.style.letterSpacing = `${el.letterSpacing || 0}px`;
+                    if (el.fontFamily) node.style.fontFamily = el.fontFamily;
+                    const editable = document.createElement('div');
+                    editable.contentEditable = "false";
+                    editable.innerHTML = el.text;
+                    editable.addEventListener('input', (e) => {
+                        el.text = editable.innerHTML;
+                        if (el.id === activeElId) {
+                            const inp = document.getElementById('inpTextContent');
+                            if (inp) inp.value = el.text;
+                        }
+                        saveStateDebounced();
+                    });
+                    node.appendChild(editable);
+                } else if (el.type === 'image') {
+                    const img = document.createElement('img');
+                    img.src = el.src;
+                    node.appendChild(img);
+                }
+                node.addEventListener('mousedown', (e) => startDrag(e, el.id));
+                node.addEventListener('dblclick', (e) => {
+                    if (el.type === 'text') {
+                        const inner = node.querySelector('[contenteditable]');
+                        inner.contentEditable = "true";
+                        inner.focus();
+                    }
+                });
+                artboard.appendChild(node);
+            });
+            updateSidebar();
+        }
+        let isDragging = false;
+        let startX, startY, initialLeft, initialTop;
+        function startDrag(e, id) {
+            if (e.target.hasAttribute('contenteditable') && e.target.contentEditable === "true") return;
+            e.stopPropagation();
+            document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+                el.contentEditable = "false";
+                window.getSelection().removeAllRanges();
+            });
+            selectElement(id);
+            isDragging = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            const el = elements.find(x => x.id === id);
+            initialLeft = el.left;
+            initialTop = el.top;
+            document.addEventListener('mousemove', onDrag);
+            document.addEventListener('mouseup', stopDrag);
+        }
+        function onDrag(e) {
+            if (!isDragging || !activeElId) return;
+            const artboard = document.getElementById('artboard');
+            const rect = artboard.getBoundingClientRect();
+            const scale = rect.width / 1123;
+            const dx = (e.clientX - startX) / scale;
+            const dy = (e.clientY - startY) / scale;
+            const el = elements.find(x => x.id === activeElId);
+            el.left = Math.round(initialLeft + dx);
+            el.top = Math.round(initialTop + dy);
+            const node = document.getElementById(`el_${activeElId}`);
+            node.style.left = `${el.left}px`;
+            node.style.top = `${el.top}px`;
+            document.getElementById('inpX').value = el.left;
+            document.getElementById('inpY').value = el.top;
+        }
+        function stopDrag() {
+            isDragging = false;
+            document.removeEventListener('mousemove', onDrag);
+            document.removeEventListener('mouseup', stopDrag);
+            saveState();
+        }
+        function selectElement(id) {
+            activeElId = id;
+            renderCanvas();
+        }
+        function deselectElement(e) {
+            if (e.target === artboard) {
+                activeElId = null;
+                renderCanvas();
+            }
+        }
+        function rgbToHex(rgb) {
+            if (rgb.startsWith('#')) return rgb;
+            const a = rgb.split("(")[1].split(")")[0];
+            const b = a.split(",");
+            const hex = b.map(function (x) {
+                x = parseInt(x).toString(16);
+                return (x.length == 1) ? "0" + x : x;
+            });
+            return "#" + hex.join("");
+        }
+        function updateSidebar() {
+            const el = elements.find(x => x.id === activeElId);
+            const panel = document.getElementById('propertiesPanel');
+            if (!el) {
+                panel.classList.add('translate-x-full');
+                panel.classList.remove('translate-x-0');
+                document.getElementById('selectionStatus').innerText = 'No element selected';
+                return;
+            }
+            panel.classList.remove('translate-x-full');
+            panel.classList.add('translate-x-0');
+            document.getElementById('selectionStatus').innerText = `Editing: ${el.type} [${el.id}]`;
+            document.getElementById('inpX').value = el.left;
+            document.getElementById('inpY').value = el.top;
+            document.getElementById('inpW').value = el.width;
+            if (el.type === 'text') {
+                document.getElementById('textControls').classList.remove('hidden');
+                document.getElementById('imageControls').classList.add('hidden');
+                document.getElementById('inpTextContent').value = el.text;
+                document.getElementById('inpFontSize').value = el.fontSize;
+                document.getElementById('inpLetterSpacing').value = el.letterSpacing || 0;
+                document.getElementById('inpFontWeight').value = el.fontWeight || 400;
+                const hexColor = rgbToHex(el.color || '#000000');
+                document.getElementById('inpColor').value = hexColor;
+                document.getElementById('inpColorHex').value = hexColor;
+            } else {
+                document.getElementById('textControls').classList.add('hidden');
+                document.getElementById('imageControls').classList.remove('hidden');
+                document.getElementById('inpOpacity').value = el.opacity !== undefined ? el.opacity : 1;
+            }
+        }
+        function updateActiveStyle(property, value) {
+            if (!activeElId) return;
+            const el = elements.find(x => x.id === activeElId);
+            if (['left', 'top', 'width', 'fontSize', 'letterSpacing'].includes(property)) {
+                el[property] = parseInt(value) || 0;
+            } else {
+                el[property] = value;
+            }
+            renderCanvas();
+            saveStateDebounced();
+        }
+        function changeZIndex(dir) {
+            if (!activeElId) return;
+            const el = elements.find(x => x.id === activeElId);
+            el.z = (el.z || 1) + dir;
+            renderCanvas();
+            saveState();
+        }
+        function deleteActiveElement() {
+            if (!activeElId || !confirm("Delete this element?")) return;
+            elements = elements.filter(x => x.id !== activeElId);
+            activeElId = null;
+            renderCanvas();
+            saveState();
+        }
+        function generateId() { return 'el_' + Math.random().toString(36).substr(2, 9); }
+        function addNewText() {
+            elements.push({
+                id: generateId(), type: 'text', text: 'New Text Block',
+                left: 400, top: 400, width: 300, fontSize: 24, textAlign: 'center', color: '#000000', z: 10
+            });
+            activeElId = elements[elements.length - 1].id;
+            renderCanvas();
+            saveState();
+        }
+        function addNewImage(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                elements.push({
+                    id: generateId(), type: 'image',
+                    left: 400, top: 300, width: 150, z: 10, src: e.target.result
+                });
+                activeElId = elements[elements.length - 1].id;
+                renderCanvas();
+                saveState();
+                input.value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+        function replaceActiveImage(input) {
+            if (!activeElId) return;
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                const el = elements.find(x => x.id === activeElId);
+                el.src = e.target.result;
+                renderCanvas();
+                saveState();
+                input.value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+        let debounceTimer;
+        function saveStateDebounced() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(saveState, 500);
+        }
+        async function initApp() {
+            const saved = await loadState();
+            if (saved && saved.length > 0) {
+                elements = saved;
+            } else {
+                elements = JSON.parse(JSON.stringify(defaultElements));
+            }
+            renderCanvas();
+        }
+        async function resetApp() {
+            if (confirm("Reset to default certificate template? All your custom changes and images will be lost.")) {
+                await clearDB();
+                elements = JSON.parse(JSON.stringify(defaultElements));
+                activeElId = null;
+                renderCanvas();
+            }
+        }
+        async function exportHighRes() {
+            activeElId = null;
+            renderCanvas();
+            const board = document.getElementById('artboard');
+            const loader = document.getElementById('exportLoader');
+            document.body.classList.add('exporting');
+            loader.classList.remove('hidden');
+            try {
+                await new Promise(r => setTimeout(r, 100));
+                const canvas = await html2canvas(board, {
+                    scale: 3,
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: '#Fdfaf0'
+                });
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+                const link = document.createElement('a');
+                const nameEl = elements.find(x => x.id === 'txtName');
+                const safeName = nameEl ? nameEl.text.replace(/<[^>]*>?/gm, '').trim() : 'Export';
+                link.download = `Certificate_${safeName}.jpg`;
+                link.href = dataUrl;
+                link.click();
+            } catch (err) {
+                console.error("Export Error:", err);
+                alert("Failed to export. Check console.");
+            } finally {
+                document.body.classList.remove('exporting');
+                loader.classList.add('hidden');
+            }
+        }
+        function updateActiveTextContent(val) {
+            if (!activeElId) return;
+            const el = elements.find(x => x.id === activeElId);
+            el.text = val;
+            const node = document.getElementById(`el_${activeElId}`).querySelector('[contenteditable]');
+            if (node) node.innerHTML = val;
+            saveStateDebounced();
+        }
+        function resizeArtboard() {
+            const container = document.getElementById('workspaceContainer');
+            const artboard = document.getElementById('artboard');
+            if (!container || !artboard) return;
+            const padding = 40;
+            const scaleX = (container.clientWidth - padding) / 1123;
+            const scaleY = (container.clientHeight - padding) / 794;
+            const scale = Math.min(scaleX, scaleY, 1);
+            artboard.style.transform = `scale(${scale})`;
+        }
+        window.addEventListener('resize', resizeArtboard);
+        window.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            resizeArtboard();
+        });
+    </script>
+</body>
+
+</html>
