@@ -236,6 +236,12 @@
             margin-bottom: 1.5%;
         }
 
+        .cert-top-row::after {
+            content: "";
+            width: clamp(70px, 12%, 140px);
+            flex-shrink: 0;
+        }
+
         .logo-box {
             width: clamp(70px, 12%, 140px);
             flex-shrink: 0;
@@ -1090,6 +1096,7 @@
         }
         openDB(function () { loadList(); });
     </script>
+
     <script type="module">
         import { Workbox } from 'https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox-window.prod.mjs';
 

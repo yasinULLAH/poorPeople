@@ -94,19 +94,27 @@ if (workbox) {
     },
     {
         "url": "index.html",
-        "revision": "7c2e02c16a3e2f277e16d9ae74aed06c"
+        "revision": "9764ab3c00a1c755a7554c5593fd28e1"
     },
     {
         "url": "index2.html",
-        "revision": "80c1de11a029cccbfd649cade5df740b"
+        "revision": "f658a6934e5a8538448c2d9aab0a6405"
     },
     {
         "url": "logo.png",
         "revision": "a93e81b03baeb60cdea5dae27d889c16"
     },
     {
+        "url": "manifest.json",
+        "revision": "2c69ab8671973e5d845433e9179bc8e6"
+    },
+    {
         "url": "offline.html",
-        "revision": "7656c61e25225c4fcc77cb000be6d527"
+        "revision": "93dd8135f88165fc1bbc0acf525cd1d3"
+    },
+    {
+        "url": "sw.js",
+        "revision": "2a9faf2c334aac854f7aa7cbc9fe95f2"
     }
 ]);
 
