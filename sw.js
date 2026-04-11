@@ -61,6 +61,10 @@ if (workbox) {
         "revision": "912a9d55d74613b8f4f07180d0df1fd3"
     },
     {
+        "url": "Certificates_Backup_1775894662658.json",
+        "revision": "6eede4fe80ff2452eef55d33b2f34afc"
+    },
+    {
         "url": "Certificate_ANSAR ULLAH.jpg",
         "revision": "8a2396944c0c4a2278d86d1b2d82512a"
     },
@@ -94,7 +98,7 @@ if (workbox) {
     },
     {
         "url": "index.html",
-        "revision": "5f8d3e31342e0dedc1dbc9a7bd2fc0fc"
+        "revision": "b0d434d74c3226a3a416df9d7c7943e3"
     },
     {
         "url": "index2.html",
@@ -118,7 +122,7 @@ if (workbox) {
     },
     {
         "url": "sw.js",
-        "revision": "a37ba98bda90606bd0b16e38906e3636"
+        "revision": "f60aa90e2d2dfd99bcc4c40f052cccdd"
     }
 ]);
 
