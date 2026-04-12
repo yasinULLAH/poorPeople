@@ -833,7 +833,7 @@
                         <div class="upload-hint">Upload seal</div>
                     </div>
                     <div class="date-center">
-                        Dated: <strong contenteditable="true" id="cert-date" spellcheck="false">05 January 2024</strong>
+                        Dated: <strong contenteditable="true" id="cert-date" spellcheck="false"></strong>
                     </div>
                     <div class="sig-area">
                         <div class="sig-image-box" onclick="triggerUpload('sig-file')"
@@ -943,6 +943,7 @@
     </div>
     <script>
         var DB = 'CertDB', VER = 1, ST = 'certs', db = null, curId = null, imgs = { logo: null, seal: null, sig: null };
+        function getTodayStr() { var d = new Date(), m = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']; return ('0' + d.getDate()).slice(-2) + ' ' + m[d.getMonth()] + ' ' + d.getFullYear(); }
         function openDB(cb) {
             var r = indexedDB.open(DB, VER);
             r.onupgradeneeded = function (e) { var d = e.target.result; if (!d.objectStoreNames.contains(ST)) d.createObjectStore(ST, { keyPath: 'id', autoIncrement: true }); };
@@ -1080,7 +1081,7 @@
                     name: 'RECIPIENT NAME', father: 'S/O FATHER NAME', dob: 'DD/MM/YYYY',
                     tenure: 'has successfully completed his tenure with the Poor People Welfare Organization.<br>His services were rendered from <strong>DD Month YYYY to DD Month YYYY</strong>, marking a period of one year.',
                     dedication: 'During this time, he demonstrated exceptional dedication, commitment, and a strong sense of responsibility towards our various social welfare initiatives. His contributions were invaluable to our mission.',
-                    date: 'DD Month YYYY', sigCursive: 'Ahmad Ullah', sigName: 'Chairman Ahmad Ullah',
+                    date: getTodayStr(), sigCursive: 'Ahmad Ullah', sigName: 'Chairman Ahmad Ullah',
                     sigOrg: 'Poor People Welfare Organization', sigCell: 'Cell: 03329665718'
                 });
                 document.getElementById('logo-img').src = 'logo.png';
@@ -1150,6 +1151,7 @@
             };
             r.readAsText(f);
         }
+        document.getElementById('cert-date').innerText = getTodayStr();
         openDB(function () { loadList(); });
     </script>
 

@@ -57,7 +57,7 @@ if (workbox) {
         "revision": "11e72bbb2ed654b4ad2ce7c627980e51"
     },
     {
-        "url": "build pwa make html app offline and installable yasin best working re-run this for updates best for html only.py",
+        "url": "build pwa make html app offline and installable yasin best working re-run this for updates best for html only.pyw",
         "revision": "912a9d55d74613b8f4f07180d0df1fd3"
     },
     {
@@ -98,7 +98,7 @@ if (workbox) {
     },
     {
         "url": "index.html",
-        "revision": "e8673da891f6f476e4b95c4b4b4be0d1"
+        "revision": "dac43597dc5c28dd2bd60409ee2029bb"
     },
     {
         "url": "index2.html",
@@ -122,7 +122,7 @@ if (workbox) {
     },
     {
         "url": "sw.js",
-        "revision": "015f927aeaee06a53668d27b111b00a5"
+        "revision": "7037195c8605d2a2df280488e20926e7"
     }
 ]);
 
