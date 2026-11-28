@@ -1,21 +1,18 @@
 <!DOCTYPE html>
 
 <html lang="en">
-
 <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Certificate Generator – Poor People Welfare Organization</title>
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Cinzel:wght@700;900&amp;family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap"
-        rel="stylesheet" />
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Certificate Generator – Poor People Welfare Organization</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Cinzel:wght@700;900&amp;family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
         *,
         *::before,
         *::after {
@@ -663,285 +660,260 @@
             display: none;
         }
     </style>
-    <link href="manifest.json" rel="manifest" />
-    <link href="favicon.ico" rel="icon" type="image/x-icon" />
+<link href="manifest.json" rel="manifest"/>
+<link href="favicon.ico" rel="icon" type="image/x-icon"/>
 </head>
-
 <body>
-    <div class="app-bar animate__animated animate__fadeInDown">
-        <div class="app-bar-title">📜 Certificate — PPWO</div>
-        <div class="toolbar">
-            <button class="btn btn-green" onclick="saveCert()">💾 Save</button>
-            <button class="btn btn-gold" onclick="exportHD()">📥 Export HD</button>
-            <button class="btn btn-outline" onclick="newCert()">➕ New</button>
-            <button class="btn btn-outline" onclick="backupDB()" title="Backup Data">📦 Backup</button>
-            <button class="btn btn-outline" onclick="triggerRestore()" title="Restore Data">📂 Restore</button>
-        </div>
-    </div>
-    <div class="cert-stage animate__animated animate__fadeIn">
-        <div id="cert">
-            <div class="edit-badge" id="edit-badge">✏️ Click any text to edit</div>
-            <div class="border-layer">
-                <svg preserveaspectratio="none" viewbox="0 0 1440 918" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <lineargradient id="tileGrad" x1="0" x2="1" y1="0" y2="1">
-                            <stop offset="0%" stop-color="#2a7a2a"></stop>
-                            <stop offset="50%" stop-color="#1a5c1a"></stop>
-                            <stop offset="100%" stop-color="#2a7a2a"></stop>
-                        </lineargradient>
-                        <pattern height="32" id="islamicTile" patternunits="userSpaceOnUse" width="32" x="0" y="0">
-                            <rect fill="#1d6b1d" height="32" width="32"></rect>
-                            <polygon fill="#d4af37" opacity=".9"
-                                points="16,2 18,10 26,10 20,15 22,23 16,18 10,23 12,15 6,10 14,10"></polygon>
-                            <rect fill="none" height="32" opacity=".3" stroke="#d4af37" stroke-width=".4" width="32"
-                                x="0" y="0"></rect>
-                            <circle cx="0" cy="0" fill="#2255bb" opacity=".5" r="2"></circle>
-                            <circle cx="32" cy="0" fill="#2255bb" opacity=".5" r="2"></circle>
-                            <circle cx="0" cy="32" fill="#2255bb" opacity=".5" r="2"></circle>
-                            <circle cx="32" cy="32" fill="#2255bb" opacity=".5" r="2"></circle>
-                        </pattern>
-                        <pattern height="32" id="islamicTileV" patternunits="userSpaceOnUse" width="32" x="0" y="0">
-                            <rect fill="#1d6b1d" height="32" width="32"></rect>
-                            <polygon fill="#d4af37" opacity=".9"
-                                points="16,2 18,10 26,10 20,15 22,23 16,18 10,23 12,15 6,10 14,10"></polygon>
-                            <rect fill="none" height="32" opacity=".3" stroke="#d4af37" stroke-width=".4" width="32"
-                                x="0" y="0"></rect>
-                            <circle cx="0" cy="0" fill="#2255bb" opacity=".5" r="2"></circle>
-                            <circle cx="32" cy="0" fill="#2255bb" opacity=".5" r="2"></circle>
-                            <circle cx="0" cy="32" fill="#2255bb" opacity=".5" r="2"></circle>
-                            <circle cx="32" cy="32" fill="#2255bb" opacity=".5" r="2"></circle>
-                        </pattern>
-                    </defs>
-                    <rect fill="url(#islamicTile)" height="60" width="1440" x="0" y="0"></rect>
-                    <rect fill="url(#islamicTile)" height="60" width="1440" x="0" y="858"></rect>
-                    <rect fill="url(#islamicTileV)" height="918" width="46" x="0" y="0"></rect>
-                    <rect fill="url(#islamicTileV)" height="918" width="46" x="1394" y="0"></rect>
-                    <rect fill="none" height="798" stroke="#d4af37" stroke-width="2.5" width="1348" x="46" y="60">
-                    </rect>
-                    <rect fill="none" height="786" stroke="#b8860b" stroke-width="1" width="1336" x="52" y="66"></rect>
-                    <rect fill="#1d6b1d" height="60" width="60" x="0" y="0"></rect>
-                    <rect fill="#1d6b1d" height="60" width="60" x="1380" y="0"></rect>
-                    <rect fill="#1d6b1d" height="60" width="60" x="0" y="858"></rect>
-                    <rect fill="#1d6b1d" height="60" width="60" x="1380" y="858"></rect>
-                    <polygon fill="#d4af37" points="30,5 33,18 46,18 36,26 39,39 30,31 21,39 24,26 14,18 27,18">
-                    </polygon>
-                    <polygon fill="#d4af37"
-                        points="1410,5 1413,18 1426,18 1416,26 1419,39 1410,31 1401,39 1404,26 1394,18 1407,18">
-                    </polygon>
-                    <polygon fill="#d4af37"
-                        points="30,879 33,866 46,866 36,874 39,887 30,879 21,887 24,874 14,866 27,866"></polygon>
-                    <polygon fill="#d4af37"
-                        points="1410,879 1413,866 1426,866 1416,874 1419,887 1410,879 1401,887 1404,874 1394,866 1407,866">
-                    </polygon>
-                    <polygon fill="#d4af37" points="720,3 727,12 720,21 713,12"></polygon>
-                    <polygon fill="#d4af37" points="720,897 727,906 720,915 713,906"></polygon>
-                </svg>
-            </div>
-            <div class="cert-paper"></div>
-            <div class="wm-text">
-                <svg viewbox="0 0 1440 918" xmlns="http://www.w3.org/2000/svg">
-                    <text dominant-baseline="middle" fill="#1a5c1a" font-family="Cinzel,serif" font-size="80"
-                        font-weight="900" letter-spacing="4" opacity=".7" text-anchor="middle"
-                        transform="rotate(-30 720 500)" x="720" y="500">POOR PEOPLE WELFARE ORGANIZATION</text>
-                </svg>
-            </div>
-            <div class="cert-inner">
-                <div class="cert-top-row">
-                    <div class="logo-box" onclick="triggerUpload('logo-file')" title="Click to change logo">
-                        <img alt="Poor People Organization Logo" id="logo-img"
-                            onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2YwZjhmMCIvPjxwYXRoIGQ9Ik01MCAxMCBDMzAgMTAgMTUgMjUgMTUgNDUgQzE1IDY1IDMwIDgwIDUwIDgwIEM3MCA4MCA4NSA2NSA4NSA0NSBDODUgMjUgNzAgMTAgNTAgMTBaIiBmaWxsPSJub25lIiBzdHJva2U9IiMyZDdhMmQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zNSA1NSBMMzUgMzggTDQ4IDM4IEw0OCA0NiBMNTIgNDYgTDUyIDM4IEw2NSAzOCBMNjUgNTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJkN2EyZCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjggNTUgTDcyIDU1IiBzdHJva2U9IiMyZDdhMmQiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI1MCIgY3k9IjMwIiByeD0iOCIgcnk9IjExIiBmaWxsPSJub25lIiBzdHJva2U9IiMyZDdhMmQiIHN0cm9rZS13aWR0aD0iMS41Ii8+PGxpbmUgeDE9IjUwIiB5MT0iMjIiIHgyPSI1MCIgeTI9IjE0IiBzdHJva2U9IiNkNDEwMWIiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMjIiIHI9IjQiIGZpbGw9IiNkNDEwMWIiIG9wYWNpdHk9Ii44Ii8+PC9zdmc+'"
-                            src="logo.png" />
-                        <div class="org-under" contenteditable="true" id="org-under-logo" spellcheck="false">POOR
-                            PEOPLE<br />ORGANIZATION</div>
-                        <div class="upload-hint">Click to upload logo</div>
-                    </div>
-                    <div class="cert-title-block">
-                        <div class="cert-org-title" contenteditable="true" id="org-title" spellcheck="false">POOR PEOPLE
+<div class="app-bar animate__animated animate__fadeInDown">
+<div class="app-bar-title">📜 Certificate — PPWO</div>
+<div class="toolbar">
+<button class="btn btn-green" onclick="saveCert()">💾 Save</button>
+<button class="btn btn-gold" onclick="exportHD()">📥 Export HD</button>
+<button class="btn btn-outline" onclick="newCert()">➕ New</button>
+<button class="btn btn-outline" onclick="backupDB()" title="Backup Data">📦 Backup</button>
+<button class="btn btn-outline" onclick="triggerRestore()" title="Restore Data">📂 Restore</button>
+</div>
+</div>
+<div class="cert-stage animate__animated animate__fadeIn">
+<div id="cert">
+<div class="edit-badge" id="edit-badge">✏️ Click any text to edit</div>
+<div class="border-layer">
+<svg preserveaspectratio="none" viewbox="0 0 1440 918" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="tileGrad" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#2a7a2a"></stop>
+<stop offset="50%" stop-color="#1a5c1a"></stop>
+<stop offset="100%" stop-color="#2a7a2a"></stop>
+</lineargradient>
+<pattern height="32" id="islamicTile" patternunits="userSpaceOnUse" width="32" x="0" y="0">
+<rect fill="#1d6b1d" height="32" width="32"></rect>
+<polygon fill="#d4af37" opacity=".9" points="16,2 18,10 26,10 20,15 22,23 16,18 10,23 12,15 6,10 14,10"></polygon>
+<rect fill="none" height="32" opacity=".3" stroke="#d4af37" stroke-width=".4" width="32" x="0" y="0"></rect>
+<circle cx="0" cy="0" fill="#2255bb" opacity=".5" r="2"></circle>
+<circle cx="32" cy="0" fill="#2255bb" opacity=".5" r="2"></circle>
+<circle cx="0" cy="32" fill="#2255bb" opacity=".5" r="2"></circle>
+<circle cx="32" cy="32" fill="#2255bb" opacity=".5" r="2"></circle>
+</pattern>
+<pattern height="32" id="islamicTileV" patternunits="userSpaceOnUse" width="32" x="0" y="0">
+<rect fill="#1d6b1d" height="32" width="32"></rect>
+<polygon fill="#d4af37" opacity=".9" points="16,2 18,10 26,10 20,15 22,23 16,18 10,23 12,15 6,10 14,10"></polygon>
+<rect fill="none" height="32" opacity=".3" stroke="#d4af37" stroke-width=".4" width="32" x="0" y="0"></rect>
+<circle cx="0" cy="0" fill="#2255bb" opacity=".5" r="2"></circle>
+<circle cx="32" cy="0" fill="#2255bb" opacity=".5" r="2"></circle>
+<circle cx="0" cy="32" fill="#2255bb" opacity=".5" r="2"></circle>
+<circle cx="32" cy="32" fill="#2255bb" opacity=".5" r="2"></circle>
+</pattern>
+</defs>
+<rect fill="url(#islamicTile)" height="60" width="1440" x="0" y="0"></rect>
+<rect fill="url(#islamicTile)" height="60" width="1440" x="0" y="858"></rect>
+<rect fill="url(#islamicTileV)" height="918" width="46" x="0" y="0"></rect>
+<rect fill="url(#islamicTileV)" height="918" width="46" x="1394" y="0"></rect>
+<rect fill="none" height="798" stroke="#d4af37" stroke-width="2.5" width="1348" x="46" y="60">
+</rect>
+<rect fill="none" height="786" stroke="#b8860b" stroke-width="1" width="1336" x="52" y="66"></rect>
+<rect fill="#1d6b1d" height="60" width="60" x="0" y="0"></rect>
+<rect fill="#1d6b1d" height="60" width="60" x="1380" y="0"></rect>
+<rect fill="#1d6b1d" height="60" width="60" x="0" y="858"></rect>
+<rect fill="#1d6b1d" height="60" width="60" x="1380" y="858"></rect>
+<polygon fill="#d4af37" points="30,5 33,18 46,18 36,26 39,39 30,31 21,39 24,26 14,18 27,18">
+</polygon>
+<polygon fill="#d4af37" points="1410,5 1413,18 1426,18 1416,26 1419,39 1410,31 1401,39 1404,26 1394,18 1407,18">
+</polygon>
+<polygon fill="#d4af37" points="30,879 33,866 46,866 36,874 39,887 30,879 21,887 24,874 14,866 27,866"></polygon>
+<polygon fill="#d4af37" points="1410,879 1413,866 1426,866 1416,874 1419,887 1410,879 1401,887 1404,874 1394,866 1407,866">
+</polygon>
+<polygon fill="#d4af37" points="720,3 727,12 720,21 713,12"></polygon>
+<polygon fill="#d4af37" points="720,897 727,906 720,915 713,906"></polygon>
+</svg>
+</div>
+<div class="cert-paper"></div>
+<div class="wm-text">
+<svg viewbox="0 0 1440 918" xmlns="http://www.w3.org/2000/svg">
+<text dominant-baseline="middle" fill="#1a5c1a" font-family="Cinzel,serif" font-size="80" font-weight="900" letter-spacing="4" opacity=".7" text-anchor="middle" transform="rotate(-30 720 500)" x="720" y="500">POOR PEOPLE WELFARE ORGANIZATION</text>
+</svg>
+</div>
+<div class="cert-inner">
+<div class="cert-top-row">
+<div class="logo-box" onclick="triggerUpload('logo-file')" title="Click to change logo">
+<img alt="Poor People Organization Logo" id="logo-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2YwZjhmMCIvPjxwYXRoIGQ9Ik01MCAxMCBDMzAgMTAgMTUgMjUgMTUgNDUgQzE1IDY1IDMwIDgwIDUwIDgwIEM3MCA4MCA4NSA2NSA4NSA0NSBDODUgMjUgNzAgMTAgNTAgMTBaIiBmaWxsPSJub25lIiBzdHJva2U9IiMyZDdhMmQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zNSA1NSBMMzUgMzggTDQ4IDM4IEw0OCA0NiBMNTIgNDYgTDUyIDM4IEw2NSAzOCBMNjUgNTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJkN2EyZCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjggNTUgTDcyIDU1IiBzdHJva2U9IiMyZDdhMmQiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI1MCIgY3k9IjMwIiByeD0iOCIgcnk9IjExIiBmaWxsPSJub25lIiBzdHJva2U9IiMyZDdhMmQiIHN0cm9rZS13aWR0aD0iMS41Ii8+PGxpbmUgeDE9IjUwIiB5MT0iMjIiIHgyPSI1MCIgeTI9IjE0IiBzdHJva2U9IiNkNDEwMWIiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMjIiIHI9IjQiIGZpbGw9IiNkNDEwMWIiIG9wYWNpdHk9Ii44Ii8+PC9zdmc+'" src="logo.png"/>
+<div class="org-under" contenteditable="true" id="org-under-logo" spellcheck="false">POOR
+                            PEOPLE<br/>ORGANIZATION</div>
+<div class="upload-hint">Click to upload logo</div>
+</div>
+<div class="cert-title-block">
+<div class="cert-org-title" contenteditable="true" id="org-title" spellcheck="false">POOR PEOPLE
                             WELFARE ORGANIZATION</div>
-                        <div class="cert-cert-type" contenteditable="true" id="cert-type" spellcheck="false">EXPERIENCE
+<div class="cert-cert-type" contenteditable="true" id="cert-type" spellcheck="false">EXPERIENCE
                             CERTIFICATE</div>
-                    </div>
-                </div>
-                <div class="cert-body">
-                    <div class="cert-intro" contenteditable="true" id="cert-intro" spellcheck="false">This is to certify
+</div>
+</div>
+<div class="cert-body">
+<div class="cert-intro" contenteditable="true" id="cert-intro" spellcheck="false">This is to certify
                         that</div>
-                    <div class="cert-name" contenteditable="true" id="cert-name" spellcheck="false">Yasin Ullah</div>
-                    <div class="cert-father">Father's Name: <strong contenteditable="true" id="cert-father"
-                            spellcheck="false">S/O AMIR ZADA</strong></div>
-                    <div class="cert-dob">DOB: <strong contenteditable="true" id="cert-dob"
-                            spellcheck="false">30/04/2014</strong></div>
-                    <div class="cert-tenure" contenteditable="true" id="cert-tenure" spellcheck="false">has successfully
-                        completed his tenure with the Poor People Welfare Organization.<br />His services were rendered
+<div class="cert-name" contenteditable="true" id="cert-name" spellcheck="false">Yasin Ullah</div>
+<div class="cert-father">Father's Name: <strong contenteditable="true" id="cert-father" spellcheck="false">S/O AMIR ZADA</strong></div>
+<div class="cert-dob">DOB: <strong contenteditable="true" id="cert-dob" spellcheck="false">30/04/2014</strong></div>
+<div class="cert-tenure" contenteditable="true" id="cert-tenure" spellcheck="false">has successfully
+                        completed his tenure with the Poor People Welfare Organization.<br/>His services were rendered
                         from <strong>01 January 2023 to 31 December 2023</strong>, marking a period of one year.</div>
-                    <div class="cert-dedication" contenteditable="true" id="cert-dedication" spellcheck="false">During
+<div class="cert-dedication" contenteditable="true" id="cert-dedication" spellcheck="false">During
                         this time, he demonstrated exceptional dedication, commitment, and a strong sense of
                         responsibility towards our various social welfare initiatives. His contributions were invaluable
                         to our mission.</div>
-                </div>
-                <div class="cert-footer">
-                    <div class="seal-area" onclick="triggerUpload('seal-file')" title="Click to change seal">
-                        <img alt="Official Seal" id="seal-img" src="" style="display:none" />
-                        <svg id="seal-svg" viewbox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <radialgradient cx="40%" cy="35%" id="sg" r="65%">
-                                    <stop offset="0%" stop-color="#f0d060"></stop>
-                                    <stop offset="40%" stop-color="#d4af37"></stop>
-                                    <stop offset="100%" stop-color="#8b6914"></stop>
-                                </radialgradient>
-                            </defs>
-                            <g fill="#c9a020">
-                                <path d="M60 4 L63 16 L57 16 Z"></path>
-                                <path d="M60 104 L63 116 L57 116 Z"></path>
-                                <path d="M4 60 L16 63 L16 57 Z"></path>
-                                <path d="M104 60 L116 63 L116 57 Z"></path>
-                                <path d="M15 15 L24 25 L19 30 Z"></path>
-                                <path d="M105 15 L96 25 L101 30 Z"></path>
-                                <path d="M15 105 L24 95 L19 90 Z"></path>
-                                <path d="M105 105 L96 95 L101 90 Z"></path>
-                                <path d="M39 6 L40 18 L35 17 Z"></path>
-                                <path d="M81 6 L80 18 L85 17 Z"></path>
-                                <path d="M39 114 L40 102 L35 103 Z"></path>
-                                <path d="M81 114 L80 102 L85 103 Z"></path>
-                                <path d="M6 39 L18 40 L17 35 Z"></path>
-                                <path d="M114 39 L102 40 L103 35 Z"></path>
-                                <path d="M6 81 L18 80 L17 85 Z"></path>
-                                <path d="M114 81 L102 80 L103 85 Z"></path>
-                            </g>
-                            <circle cx="60" cy="60" fill="url(#sg)" r="52"></circle>
-                            <circle cx="60" cy="60" fill="none" opacity=".5" r="48" stroke="#fff" stroke-width=".8">
-                            </circle>
-                            <circle cx="60" cy="60" fill="rgba(0,0,0,.08)" r="44"></circle>
-                            <path d="M 20 60 A 40 40 0 0 1 100 60" fill="none" id="topArc"></path>
-                            <text fill="#fff" font-family="Cinzel,serif" font-size="7.5" font-weight="700"
-                                letter-spacing=".5">
-                                <textpath href="#topArc" startoffset="0%">POOR PEOPLE WELFARE ORGAN.</textpath>
-                            </text>
-                            <path d="M 18 62 A 42 42 0 0 0 102 62" fill="none" id="botArc"></path>
-                            <text fill="#fff" font-family="Cinzel,serif" font-size="7" letter-spacing=".3">
-                                <textpath href="#botArc" startoffset="8%">BANNU, PAKISTAN</textpath>
-                            </text>
-                            <g fill="none" transform="translate(60,55)">
-                                <ellipse cx="0" cy="-10" opacity=".6" rx="10" ry="14" stroke="#fff" stroke-width="1.2">
-                                </ellipse>
-                                <path d="M-8 0 Q-12 8 -6 12 Q0 16 6 12 Q12 8 8 0" opacity=".7" stroke="#fff"
-                                    stroke-width="1.5"></path>
-                                <line opacity=".5" stroke="#fff" stroke-width="1.2" x1="-14" x2="14" y1="8" y2="8">
-                                </line>
-                                <path d="M0,-22 Q3,-18 0,-14 Q-3,-18 0,-22" fill="#fff" opacity=".8"></path>
-                            </g>
-                        </svg>
-                        <div class="upload-hint">Upload seal</div>
-                    </div>
-                    <div class="date-center">
+</div>
+<div class="cert-footer">
+<div class="seal-area" onclick="triggerUpload('seal-file')" title="Click to change seal">
+<img alt="Official Seal" id="seal-img" src="" style="display:none"/>
+<svg id="seal-svg" viewbox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialgradient cx="40%" cy="35%" id="sg" r="65%">
+<stop offset="0%" stop-color="#f0d060"></stop>
+<stop offset="40%" stop-color="#d4af37"></stop>
+<stop offset="100%" stop-color="#8b6914"></stop>
+</radialgradient>
+</defs>
+<g fill="#c9a020">
+<path d="M60 4 L63 16 L57 16 Z"></path>
+<path d="M60 104 L63 116 L57 116 Z"></path>
+<path d="M4 60 L16 63 L16 57 Z"></path>
+<path d="M104 60 L116 63 L116 57 Z"></path>
+<path d="M15 15 L24 25 L19 30 Z"></path>
+<path d="M105 15 L96 25 L101 30 Z"></path>
+<path d="M15 105 L24 95 L19 90 Z"></path>
+<path d="M105 105 L96 95 L101 90 Z"></path>
+<path d="M39 6 L40 18 L35 17 Z"></path>
+<path d="M81 6 L80 18 L85 17 Z"></path>
+<path d="M39 114 L40 102 L35 103 Z"></path>
+<path d="M81 114 L80 102 L85 103 Z"></path>
+<path d="M6 39 L18 40 L17 35 Z"></path>
+<path d="M114 39 L102 40 L103 35 Z"></path>
+<path d="M6 81 L18 80 L17 85 Z"></path>
+<path d="M114 81 L102 80 L103 85 Z"></path>
+</g>
+<circle cx="60" cy="60" fill="url(#sg)" r="52"></circle>
+<circle cx="60" cy="60" fill="none" opacity=".5" r="48" stroke="#fff" stroke-width=".8">
+</circle>
+<circle cx="60" cy="60" fill="rgba(0,0,0,.08)" r="44"></circle>
+<path d="M 20 60 A 40 40 0 0 1 100 60" fill="none" id="topArc"></path>
+<text fill="#fff" font-family="Cinzel,serif" font-size="7.5" font-weight="700" letter-spacing=".5">
+<textpath href="#topArc" startoffset="0%">POOR PEOPLE WELFARE ORGAN.</textpath>
+</text>
+<path d="M 18 62 A 42 42 0 0 0 102 62" fill="none" id="botArc"></path>
+<text fill="#fff" font-family="Cinzel,serif" font-size="7" letter-spacing=".3">
+<textpath href="#botArc" startoffset="8%">BANNU, PAKISTAN</textpath>
+</text>
+<g fill="none" transform="translate(60,55)">
+<ellipse cx="0" cy="-10" opacity=".6" rx="10" ry="14" stroke="#fff" stroke-width="1.2">
+</ellipse>
+<path d="M-8 0 Q-12 8 -6 12 Q0 16 6 12 Q12 8 8 0" opacity=".7" stroke="#fff" stroke-width="1.5"></path>
+<line opacity=".5" stroke="#fff" stroke-width="1.2" x1="-14" x2="14" y1="8" y2="8">
+</line>
+<path d="M0,-22 Q3,-18 0,-14 Q-3,-18 0,-22" fill="#fff" opacity=".8"></path>
+</g>
+</svg>
+<div class="upload-hint">Upload seal</div>
+</div>
+<div class="date-center">
                         Dated: <strong contenteditable="true" id="cert-date" spellcheck="false"></strong>
-                    </div>
-                    <div class="sig-area">
-                        <div class="sig-image-box" onclick="triggerUpload('sig-file')"
-                            title="Click to upload signature image">
-                            <img alt="Signature" id="sig-img" src="" style="display:none" />
-                            <div class="sig-name-cursive" id="sig-cursive">Ahmad Ullah</div>
-                            <div class="upload-hint">Upload signature</div>
-                        </div>
-                        <div class="sig-line"></div>
-                        <div class="sig-label" contenteditable="true" id="sig-name" spellcheck="false">Chairman Ahmad
+</div>
+<div class="sig-area">
+<div class="sig-image-box" onclick="triggerUpload('sig-file')" title="Click to upload signature image">
+<img alt="Signature" id="sig-img" src="" style="display:none"/>
+<div class="sig-name-cursive" id="sig-cursive">Ahmad Ullah</div>
+<div class="upload-hint">Upload signature</div>
+</div>
+<div class="sig-line"></div>
+<div class="sig-label" contenteditable="true" id="sig-name" spellcheck="false">Chairman Ahmad
                             Ullah</div>
-                        <div class="sig-sub" contenteditable="true" id="sig-org" spellcheck="false">Poor People Welfare
+<div class="sig-sub" contenteditable="true" id="sig-org" spellcheck="false">Poor People Welfare
                             Organization</div>
-                        <div class="sig-sub" contenteditable="true" id="sig-cell" spellcheck="false">Cell: 03329665718
+<div class="sig-sub" contenteditable="true" id="sig-cell" spellcheck="false">Cell: 03329665718
                         </div>
-                    </div>
-                </div>
-            </div>
-            <div class="wm-circle">
-                <svg viewbox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="60" cy="60" fill="none" r="57" stroke="#2d7a2d" stroke-width="1.5"></circle>
-                    <circle cx="60" cy="60" fill="none" r="51" stroke="#2d7a2d" stroke-width=".8"></circle>
-                    <path d="M 16 60 A 44 44 0 0 1 104 60" fill="none" id="wtop"></path>
-                    <text fill="#2d7a2d" font-family="Cinzel,serif" font-size="8" font-weight="700">
-                        <textpath href="#wtop" startoffset="2%">POOR PEOPLE WELFARE</textpath>
-                    </text>
-                    <path d="M 12 63 A 48 48 0 0 0 108 63" fill="none" id="wbot"></path>
-                    <text fill="#2d7a2d" font-family="Cinzel,serif" font-size="7.5">
-                        <textpath href="#wbot" startoffset="10%">SERVICE · COMPASSION · EST 2023</textpath>
-                    </text>
-                    <g fill="#2d7a2d" transform="translate(60,55)">
-                        <ellipse cx="0" cy="-12" fill="none" rx="9" ry="13" stroke="#2d7a2d" stroke-width="1.5">
-                        </ellipse>
-                        <path d="M-7 2 Q-11 10 -5 14 Q0 17 5 14 Q11 10 7 2" fill="none" stroke="#2d7a2d"
-                            stroke-width="1.5"></path>
-                        <line stroke="#2d7a2d" stroke-width="1.2" x1="-13" x2="13" y1="9" y2="9"></line>
-                        <path d="M0,-24 Q4,-19 0,-15 Q-4,-19 0,-24" fill="#2d7a2d"></path>
-                        <path d="M0,-18 Q6,-15 4,-9 Q0,-13 0,-18" fill="#2d7a2d" opacity=".6"></path>
-                        <path d="M0,-18 Q-6,-15 -4,-9 Q0,-13 0,-18" fill="#2d7a2d" opacity=".6"></path>
-                    </g>
-                </svg>
-            </div>
-        </div>
-    </div>
-    <input accept="image/*" class="upload-input" id="logo-file" onchange="uploadImg(event,'logo')" type="file" />
-    <input accept="image/*" class="upload-input" id="seal-file" onchange="uploadImg(event,'seal')" type="file" />
-    <input accept="image/*" class="upload-input" id="sig-file" onchange="uploadImg(event,'sig')" type="file" />
-    <input accept=".json" class="upload-input" id="restore-file" onchange="restoreDB(event)" type="file" />
-    <div class="panels animate__animated animate__fadeInUp">
-        <div class="panel">
-            <h3>⚡ Quick Fill</h3>
-            <div class="form-group">
-                <label>Recipient Name</label>
-                <input id="qf-name" oninput="setInner('cert-name',this.value)" placeholder="e.g. Yasin Ullah"
-                    type="text" />
-            </div>
-            <div class="form-group">
-                <label>Father's Name (S/O ...)</label>
-                <input id="qf-father" oninput="setInner('cert-father',this.value)" placeholder="e.g. S/O AMIR ZADA"
-                    type="text" />
-            </div>
-            <div class="form-group">
-                <label>Date of Birth</label>
-                <input id="qf-dob" oninput="setInner('cert-dob',this.value)" placeholder="e.g. 30/04/2014"
-                    type="text" />
-            </div>
-            <div class="form-group">
-                <label>Service From Date</label>
-                <input id="qf-from" placeholder="e.g. 01 January 2023" type="text" />
-            </div>
-            <div class="form-group">
-                <label>Service To Date</label>
-                <input id="qf-to" placeholder="e.g. 31 December 2023" type="text" />
-            </div>
-            <div class="form-group">
-                <label>Duration (e.g. one year)</label>
-                <input id="qf-dur" placeholder="one year" type="text" />
-            </div>
-            <div class="form-group">
-                <label>Issue Date</label>
-                <input id="qf-date" oninput="setInner('cert-date',this.value)" placeholder="e.g. 05 January 2024"
-                    type="text" />
-            </div>
-            <div class="form-group">
-                <label>Certificate Type</label>
-                <input id="qf-type" oninput="setInner('cert-type',this.value)" placeholder="EXPERIENCE CERTIFICATE"
-                    type="text" />
-            </div>
-            <div class="form-group">
-                <label>Signatory Name (cursive)</label>
-                <input id="qf-sigcursive" oninput="setInner('sig-cursive',this.value)" placeholder="Ahmad Ullah"
-                    type="text" />
-            </div>
-            <div class="form-group">
-                <label>Signatory Title</label>
-                <input id="qf-sigtitle" oninput="setInner('sig-name',this.value)" placeholder="Chairman Ahmad Ullah"
-                    type="text" />
-            </div>
-            <button class="btn btn-gold" onclick="applyAll()" style="width:100%;margin-top:8px">✅ Apply All</button>
-        </div>
-        <div class="panel">
-            <h3>💾 Saved Certificates</h3>
-            <div class="saved-list" id="saved-list">
-                <div class="empty-saved">No saved certificates yet.</div>
-            </div>
-        </div>
-    </div>
-    <script>
+</div>
+</div>
+</div>
+<div class="wm-circle">
+<svg viewbox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<circle cx="60" cy="60" fill="none" r="57" stroke="#2d7a2d" stroke-width="1.5"></circle>
+<circle cx="60" cy="60" fill="none" r="51" stroke="#2d7a2d" stroke-width=".8"></circle>
+<path d="M 16 60 A 44 44 0 0 1 104 60" fill="none" id="wtop"></path>
+<text fill="#2d7a2d" font-family="Cinzel,serif" font-size="8" font-weight="700">
+<textpath href="#wtop" startoffset="2%">POOR PEOPLE WELFARE</textpath>
+</text>
+<path d="M 12 63 A 48 48 0 0 0 108 63" fill="none" id="wbot"></path>
+<text fill="#2d7a2d" font-family="Cinzel,serif" font-size="7.5">
+<textpath href="#wbot" startoffset="10%">SERVICE · COMPASSION · EST 2023</textpath>
+</text>
+<g fill="#2d7a2d" transform="translate(60,55)">
+<ellipse cx="0" cy="-12" fill="none" rx="9" ry="13" stroke="#2d7a2d" stroke-width="1.5">
+</ellipse>
+<path d="M-7 2 Q-11 10 -5 14 Q0 17 5 14 Q11 10 7 2" fill="none" stroke="#2d7a2d" stroke-width="1.5"></path>
+<line stroke="#2d7a2d" stroke-width="1.2" x1="-13" x2="13" y1="9" y2="9"></line>
+<path d="M0,-24 Q4,-19 0,-15 Q-4,-19 0,-24" fill="#2d7a2d"></path>
+<path d="M0,-18 Q6,-15 4,-9 Q0,-13 0,-18" fill="#2d7a2d" opacity=".6"></path>
+<path d="M0,-18 Q-6,-15 -4,-9 Q0,-13 0,-18" fill="#2d7a2d" opacity=".6"></path>
+</g>
+</svg>
+</div>
+</div>
+</div>
+<input accept="image/*" class="upload-input" id="logo-file" onchange="uploadImg(event,'logo')" type="file"/>
+<input accept="image/*" class="upload-input" id="seal-file" onchange="uploadImg(event,'seal')" type="file"/>
+<input accept="image/*" class="upload-input" id="sig-file" onchange="uploadImg(event,'sig')" type="file"/>
+<input accept=".json" class="upload-input" id="restore-file" onchange="restoreDB(event)" type="file"/>
+<div class="panels animate__animated animate__fadeInUp">
+<div class="panel">
+<h3>⚡ Quick Fill</h3>
+<div class="form-group">
+<label>Recipient Name</label>
+<input id="qf-name" oninput="setInner('cert-name',this.value)" placeholder="e.g. Yasin Ullah" type="text"/>
+</div>
+<div class="form-group">
+<label>Father's Name (S/O ...)</label>
+<input id="qf-father" oninput="setInner('cert-father',this.value)" placeholder="e.g. S/O AMIR ZADA" type="text"/>
+</div>
+<div class="form-group">
+<label>Date of Birth</label>
+<input id="qf-dob" oninput="setInner('cert-dob',this.value)" placeholder="e.g. 30/04/2014" type="text"/>
+</div>
+<div class="form-group">
+<label>Service From Date</label>
+<input id="qf-from" placeholder="e.g. 01 January 2023" type="text"/>
+</div>
+<div class="form-group">
+<label>Service To Date</label>
+<input id="qf-to" placeholder="e.g. 31 December 2023" type="text"/>
+</div>
+<div class="form-group">
+<label>Duration (e.g. one year)</label>
+<input id="qf-dur" placeholder="one year" type="text"/>
+</div>
+<div class="form-group">
+<label>Issue Date</label>
+<input id="qf-date" oninput="setInner('cert-date',this.value)" placeholder="e.g. 05 January 2024" type="text"/>
+</div>
+<div class="form-group">
+<label>Certificate Type</label>
+<input id="qf-type" oninput="setInner('cert-type',this.value)" placeholder="EXPERIENCE CERTIFICATE" type="text"/>
+</div>
+<div class="form-group">
+<label>Signatory Name (cursive)</label>
+<input id="qf-sigcursive" oninput="setInner('sig-cursive',this.value)" placeholder="Ahmad Ullah" type="text"/>
+</div>
+<div class="form-group">
+<label>Signatory Title</label>
+<input id="qf-sigtitle" oninput="setInner('sig-name',this.value)" placeholder="Chairman Ahmad Ullah" type="text"/>
+</div>
+<button class="btn btn-gold" onclick="applyAll()" style="width:100%;margin-top:8px">✅ Apply All</button>
+</div>
+<div class="panel">
+<h3>💾 Saved Certificates</h3>
+<div class="saved-list" id="saved-list">
+<div class="empty-saved">No saved certificates yet.</div>
+</div>
+</div>
+</div>
+<script>
         var DB = 'CertDB', VER = 1, ST = 'certs', db = null, curId = null, imgs = { logo: null, seal: null, sig: null };
         function getTodayStr() { var d = new Date(), m = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']; return ('0' + d.getDate()).slice(-2) + ' ' + m[d.getMonth()] + ' ' + d.getFullYear(); }
         function openDB(cb) {
@@ -1155,24 +1127,5 @@
         openDB(function () { loadList(); });
     </script>
 
-    <script type="module">
-        import { Workbox } from 'https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox-window.prod.mjs';
-
-        const swUrl = './sw.js';
-        const wb = new Workbox(swUrl);
-
-        wb.addEventListener('waiting', () => {
-            console.log('A new service worker is waiting to activate.');
-            wb.messageSW({ type: 'SKIP_WAITING' });
-        });
-
-        wb.addEventListener('controlling', () => {
-            console.log('The new service worker is now in control. Reloading page for updates...');
-            window.location.reload();
-        });
-
-        wb.register();
-    </script>
-</body>
-
+<script src="./pwa-register.js" type="module"></script></body>
 </html>
